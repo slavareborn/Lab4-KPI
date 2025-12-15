@@ -1,0 +1,30 @@
+@startuml Library
+|User|
+start
+:Search book;
+:Check for fines;
+
+if ("Are there fines?") then ([Yes])
+  :Pay a fine;
+endif
+
+if ("Are there fines?") then ([No])
+  :Checking availability;
+
+  if ("Is book available?") then ([Yes])
+    :Validate number;
+
+    if ("Is number valid?") then ([Yes])
+      :Loan a book;
+    else ([No])
+      :Book not available;
+    endif
+
+  else ([No])
+    :Book not available;
+  endif
+
+endif
+
+stop
+@enduml
