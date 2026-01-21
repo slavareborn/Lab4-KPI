@@ -9,14 +9,10 @@
 - `Check for fines` – система перевіряє наявність несплачених штрафів (`Fine`).
 - if «Are there fines?»:
   - Yes → `Pay a fine` – користувач сплачує борг; після оплати перевірка завершується join-умовою повернення в основний потік.
-  - No → перехід до перевірки наявності книги.
-- `Checking availability` – система перевіряє, чи є потрібний примірник (`Book`).
-- if «Is book available?»:
-  - Yes → `Validate number` – перевірка читацького номера/картки (`Member`).
-    - if «Is number valid?»:
-      - Yes → `Loan a book` – оформлення видачі, створюється запис `Loan`.
-      - No → `Book not available` – відмова через невалідний номер (split на гілку відмови).
-  - No → `Book not available` – відмова через відсутність примірника.
+  - No → `Checking availability` – система перевіряє, чи є потрібний примірник (`Book`).
+  - if «Is book available?»:
+    - Yes → `Validate number` – перевірка читацького номера/картки (`Member`).
+    - No → `Book not available` – відмова через відсутність примірника.
 - stop – процес завершується після успішної видачі або відмови.
 
 ## Відповідність Use Case / Sequence Diagram
